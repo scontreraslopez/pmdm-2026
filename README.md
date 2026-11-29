@@ -18,7 +18,7 @@ Para empezar, sigue la [guía de configuración del entorno](T00.md).
 - [T06 · Listas con desplazamiento](T06.md)
 - [T07 · Ciclo de vida y arquitectura MVVM](T07.md)
 - [T08 · Navegación](T08.md)
-- [T09 · Listas, tarjetas y temas](T09.md)
+- [T09 · Personalizar el tema](T09.md)
 - [T10 · Coroutines, Room y DataStore](T10.md)
 - [T11 · Intents y APIs con Retrofit](T11.md)
 - [T12 · Firebase y publicación de aplicaciones](T12.md)
