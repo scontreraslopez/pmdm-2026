@@ -19,8 +19,8 @@ Para empezar, sigue la [guía de configuración del entorno](T00.md).
 - [T07 · Ciclo de vida y arquitectura MVVM](T07.md)
 - [T08 · Navegación](T08.md)
 - [T09 · Personalizar el tema](T09.md)
-- [T10 · Coroutines, Room y DataStore](T10.md)
-- [T11 · Intents y APIs con Retrofit](T11.md)
+- [T10 · Corrutinas y APIs con Retrofit](T10.md)
+- [T11 · Intents, Room y DataStore](T11.md)
 - [T12 · Firebase y publicación de aplicaciones](T12.md)
 - [T13 · Introducción al desarrollo de videojuegos](T13.md)
 
