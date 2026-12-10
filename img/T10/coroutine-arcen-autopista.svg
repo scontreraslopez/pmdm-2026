@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="530" viewBox="0 0 960 530" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d35400"/>
+    </marker>
+    <style>
+      .titulo { font-size: 17px; font-weight: 600; fill: #222; }
+      .arcen { fill: #e4e4e4; }
+      .carril { fill: #4a4a4a; }
+      .borde { stroke: #fff; stroke-width: 3; }
+      .etiqueta-arcen { font-size: 12px; font-style: italic; fill: #777; }
+      .etiqueta-carril { font-size: 12px; fill: #ddd; }
+      .coche-texto { font-size: 13px; fill: #fff; text-anchor: middle; }
+      .codigo { font-family: Consolas, Menlo, monospace; font-size: 12px; }
+      .ui { fill: #2f6fd0; }
+      .corrutina { fill: #e67e22; }
+      .bloquea { fill: #c0392b; }
+      .velocidad { stroke: #bbb; stroke-width: 2; stroke-linecap: round; }
+      .nota { font-size: 13px; fill: #333; }
+      .alerta { font-size: 13px; fill: #b03a2e; font-weight: 600; }
+      .badge { fill: #222; }
+      .badge-texto { font-size: 12px; font-weight: 700; fill: #fff; text-anchor: middle; }
+      .flecha { fill: none; stroke: #d35400; stroke-width: 2.5; stroke-dasharray: 6 4; }
+    </style>
+  </defs>
+
+  <rect width="960" height="530" fill="#ffffff"/>
+
+  <!-- ============ Panel 1: sin coroutines ============ -->
+  <text x="20" y="30" class="titulo">Sin coroutines: la llamada a red se para en mitad del carril</text>
+
+  <rect x="20" y="46" width="920" height="40" class="arcen"/>
+  <text x="30" y="71" class="etiqueta-arcen">arcén</text>
+  <rect x="20" y="86" width="920" height="64" class="carril"/>
+  <line x1="20" y1="88" x2="940" y2="88" class="borde"/>
+  <line x1="20" y1="148" x2="940" y2="148" class="borde"/>
+  <text x="30" y="122" class="etiqueta-carril">hilo principal</text>
+
+  <!-- cola de coches de la UI, parados -->
+  <rect x="150" y="100" width="96" height="36" rx="8" class="ui"/>
+  <text x="198" y="123" class="coche-texto">pintar</text>
+  <rect x="256" y="100" width="96" height="36" rx="8" class="ui"/>
+  <text x="304" y="123" class="coche-texto">clic</text>
+  <rect x="362" y="100" width="96" height="36" rx="8" class="ui"/>
+  <text x="410" y="123" class="coche-texto">animación</text>
+  <rect x="468" y="100" width="96" height="36" rx="8" class="ui"/>
+  <text x="516" y="123" class="coche-texto">pintar</text>
+
+  <!-- coche que bloquea -->
+  <rect x="574" y="100" width="110" height="36" rx="8" class="bloquea"/>
+  <text x="629" y="123" class="coche-texto codigo">getPcs()</text>
+  <circle cx="712" cy="118" r="11" fill="none" stroke="#fff" stroke-width="2"/>
+  <line x1="712" y1="118" x2="712" y2="111" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <line x1="712" y1="118" x2="717" y2="121" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <text x="732" y="123" class="etiqueta-carril">esperando la red...</text>
+
+  <text x="20" y="174" class="alerta">Todo lo que viene detrás se queda parado: la UI se congela y, si un toque lleva unos 5 s sin atenderse, salta el ANR.</text>
+
+  <line x1="20" y1="196" x2="940" y2="196" stroke="#ccc" stroke-width="1"/>
+
+  <!-- ============ Panel 2: con coroutines ============ -->
+  <text x="20" y="226" class="titulo">Con coroutines: la coroutine espera parada en el arcén y la UI sigue circulando</text>
+
+  <rect x="20" y="242" width="920" height="52" class="arcen"/>
+  <text x="30" y="273" class="etiqueta-arcen">arcén</text>
+  <rect x="20" y="294" width="920" height="64" class="carril"/>
+  <line x1="20" y1="296" x2="940" y2="296" class="borde"/>
+  <line x1="20" y1="356" x2="940" y2="356" class="borde"/>
+  <text x="30" y="330" class="etiqueta-carril">hilo principal</text>
+
+  <!-- caravana de la coroutine, parada en el arcén -->
+  <rect x="360" y="250" width="96" height="36" rx="8" class="corrutina"/>
+  <text x="408" y="273" class="coche-texto codigo">...</text>
+  <rect x="466" y="250" width="96" height="36" rx="8" class="corrutina"/>
+  <text x="514" y="273" class="coche-texto codigo">uiState =</text>
+  <rect x="572" y="250" width="96" height="36" rx="8" class="corrutina"/>
+  <text x="620" y="273" class="coche-texto codigo">getPcs()</text>
+  <circle cx="692" cy="268" r="11" fill="none" stroke="#333" stroke-width="2"/>
+  <line x1="692" y1="268" x2="692" y2="261" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+  <line x1="692" y1="268" x2="697" y2="271" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+  <text x="710" y="273" class="nota">esperando la red...</text>
+
+  <!-- coches de la UI circulando -->
+  <line x1="126" y1="317" x2="140" y2="317" class="velocidad"/>
+  <line x1="120" y1="326" x2="140" y2="326" class="velocidad"/>
+  <line x1="126" y1="335" x2="140" y2="335" class="velocidad"/>
+  <rect x="150" y="308" width="96" height="36" rx="8" class="ui"/>
+  <text x="198" y="331" class="coche-texto">pintar</text>
+
+  <line x1="446" y1="317" x2="460" y2="317" class="velocidad"/>
+  <line x1="440" y1="326" x2="460" y2="326" class="velocidad"/>
+  <line x1="446" y1="335" x2="460" y2="335" class="velocidad"/>
+  <rect x="470" y="308" width="96" height="36" rx="8" class="ui"/>
+  <text x="518" y="331" class="coche-texto">clic</text>
+
+  <line x1="806" y1="317" x2="820" y2="317" class="velocidad"/>
+  <line x1="800" y1="326" x2="820" y2="326" class="velocidad"/>
+  <line x1="806" y1="335" x2="820" y2="335" class="velocidad"/>
+  <rect x="830" y="308" width="96" height="36" rx="8" class="ui"/>
+  <text x="878" y="331" class="coche-texto">animación</text>
+
+  <!-- 1: se aparta al arcén -->
+  <path d="M 268 334 C 300 334, 320 268, 352 268" class="flecha" marker-end="url(#flecha)"/>
+  <circle cx="290" cy="276" r="10" class="badge"/>
+  <text x="290" y="280" class="badge-texto">1</text>
+
+  <!-- 3: se reincorpora -->
+  <path d="M 680 286 C 700 330, 740 326, 790 326" class="flecha" marker-end="url(#flecha)"/>
+  <circle cx="756" cy="304" r="10" class="badge"/>
+  <text x="756" y="308" class="badge-texto">3</text>
+
+  <!-- 2: la UI sigue -->
+  <circle cx="590" cy="326" r="10" fill="#fff"/>
+  <text x="590" y="330" class="badge-texto" style="fill:#222">2</text>
+
+  <!-- explicación -->
+  <circle cx="30" cy="384" r="10" class="badge"/>
+  <text x="30" y="388" class="badge-texto">1</text>
+  <text x="48" y="389" class="nota">Al llegar a una suspensión (la llamada a red), la coroutine se aparta al arcén y espera parada: no ocupa el carril.</text>
+  <circle cx="30" cy="410" r="10" class="badge"/>
+  <text x="30" y="414" class="badge-texto">2</text>
+  <text x="48" y="415" class="nota">Mientras tanto, el código de la UI sigue circulando por el carril: la app no se congela.</text>
+  <circle cx="30" cy="436" r="10" class="badge"/>
+  <text x="30" y="440" class="badge-texto">3</text>
+  <text x="48" y="441" class="nota">Cuando llega la respuesta, se reincorpora al carril y sigue por la siguiente sentencia.</text>
+
+  <!-- leyenda -->
+  <line x1="20" y1="466" x2="940" y2="466" stroke="#ccc" stroke-width="1"/>
+  <rect x="20" y="484" width="30" height="18" rx="5" class="ui"/>
+  <text x="58" y="498" class="nota">código de la UI</text>
+  <rect x="200" y="484" width="30" height="18" rx="5" class="corrutina"/>
+  <text x="238" y="498" class="nota">sentencias de una coroutine</text>
+  <rect x="450" y="484" width="30" height="18" rx="5" class="bloquea"/>
+  <text x="488" y="498" class="nota">sentencia que bloquea el hilo</text>
+  <text x="720" y="498" class="nota">cada coche = una sentencia</text>
+</svg>
