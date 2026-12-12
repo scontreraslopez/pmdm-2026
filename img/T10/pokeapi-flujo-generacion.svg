@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="530" viewBox="0 0 960 530" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d35400"/>
+    </marker>
+    <style>
+      .titulo { font-size: 17px; font-weight: 600; fill: #222; }
+      .panel { fill: #f7f8fa; stroke: #cfd5dd; stroke-width: 1.5; }
+      .cab { font-size: 14px; font-weight: 600; fill: #222; }
+      .badge { fill: #222; }
+      .badge-texto { font-size: 13px; font-weight: 700; fill: #fff; text-anchor: middle; }
+      .pill { fill: #e3ecfb; stroke: #2f6fd0; stroke-width: 1.2; }
+      .pill-texto { font-family: Consolas, Menlo, monospace; font-size: 12px; fill: #1f4fa0; font-weight: 600; }
+      .caja { fill: #ffffff; stroke: #cfd5dd; stroke-width: 1.2; }
+      .cod { font-family: Consolas, Menlo, monospace; font-size: 11px; fill: #333; white-space: pre; }
+      .gris { fill: #a3a9b3; }
+      .marca { fill: #fde5c8; }
+      .resalta { fill: #b8470a; font-weight: 700; }
+      .nota { font-size: 13px; fill: #333; }
+      .notab { font-size: 13px; fill: #333; font-weight: 600; }
+      .etq { font-size: 12px; fill: #b8470a; font-style: italic; }
+      .flecha { fill: none; stroke: #d35400; stroke-width: 2.5; }
+      .flecha-d { fill: none; stroke: #d35400; stroke-width: 2.2; }
+      .ok { fill: #e6f4ea; stroke: #2e8b57; stroke-width: 1.5; }
+      .no { fill: #fbeeee; stroke: #c0392b; stroke-width: 1.5; stroke-dasharray: 6 4; }
+      .no-titulo { font-size: 13px; font-weight: 700; fill: #b03a2e; }
+      .ok-titulo { font-size: 13px; font-weight: 700; fill: #1e6b3f; }
+    </style>
+  </defs>
+
+  <rect width="960" height="530" fill="#ffffff"/>
+  <text x="20" y="30" class="titulo">De «elijo una generación» a «veo sus Pokémon»: dos llamadas y un truco</text>
+
+  <!-- ============ Panel 1 ============ -->
+  <rect x="20" y="46" width="285" height="360" rx="8" class="panel"/>
+  <circle cx="42" cy="72" r="13" class="badge"/><text x="42" y="77" class="badge-texto">1</text>
+  <text x="64" y="77" class="cab">La lista de generaciones</text>
+
+  <rect x="34" y="96" width="257" height="28" rx="14" class="pill"/>
+  <text x="48" y="115" class="pill-texto">GET /api/v2/generation</text>
+
+  <rect x="34" y="136" width="257" height="160" rx="6" class="caja"/>
+  <rect x="35" y="177" width="255" height="36" class="marca"/>
+  <text class="cod" x="46" y="154" xml:space="preserve">{ "count": 9,</text>
+  <text class="cod" x="46" y="170" xml:space="preserve">  "results": [</text>
+  <text class="cod" x="46" y="190" xml:space="preserve">    { "name": "generation-i",</text>
+  <text class="cod" x="46" y="206" xml:space="preserve">      "url": ".../generation/<tspan class="resalta">1</tspan>/" },</text>
+  <text class="cod gris" x="46" y="226" xml:space="preserve">    { "name": "generation-ii",</text>
+  <text class="cod gris" x="46" y="242" xml:space="preserve">      "url": ".../generation/2/" },</text>
+  <text class="cod gris" x="46" y="262" xml:space="preserve">    ...   (9 en total)</text>
+  <text class="cod" x="46" y="282" xml:space="preserve">  ] }</text>
+
+  <text x="34" y="322" class="nota">El usuario elige una (por ejemplo</text>
+  <text x="34" y="340" class="nota">Kanto) y nos quedamos con su id.</text>
+  <rect x="34" y="354" width="257" height="34" rx="6" fill="#fde5c8" stroke="#d35400" stroke-width="1.2"/>
+  <text x="162" y="376" class="notab" text-anchor="middle">Kanto  -&gt;  id = 1</text>
+
+  <!-- flecha 1 -> 2 -->
+  <path d="M309,226 L333,226" class="flecha" marker-end="url(#flecha)"/>
+
+  <!-- ============ Panel 2 ============ -->
+  <rect x="337" y="46" width="285" height="360" rx="8" class="panel"/>
+  <circle cx="359" cy="72" r="13" class="badge"/><text x="359" y="77" class="badge-texto">2</text>
+  <text x="381" y="77" class="cab">Los Pokémon de esa generación</text>
+
+  <rect x="351" y="96" width="257" height="28" rx="14" class="pill"/>
+  <text x="365" y="115" class="pill-texto">GET /api/v2/generation/1/</text>
+
+  <rect x="351" y="136" width="257" height="190" rx="6" class="caja"/>
+  <rect x="352" y="238" width="255" height="68" class="marca"/>
+  <text class="cod gris" x="363" y="154" xml:space="preserve">{ "id": 1,</text>
+  <text class="cod gris" x="363" y="170" xml:space="preserve">  "name": "generation-i",</text>
+  <text class="cod gris" x="363" y="186" xml:space="preserve">  "abilities": [],</text>
+  <text class="cod gris" x="363" y="202" xml:space="preserve">  "main_region": { ... },</text>
+  <text class="cod gris" x="363" y="218" xml:space="preserve">  "moves": [ 165 items ],</text>
+  <text class="cod gris" x="363" y="234" xml:space="preserve">  "names": [ 10 items ],</text>
+  <text class="cod" x="363" y="250" xml:space="preserve">  "<tspan class="resalta">pokemon_species</tspan>": [</text>
+  <text class="cod" x="363" y="266" xml:space="preserve">    { "name": "bulbasaur",</text>
+  <text class="cod" x="363" y="282" xml:space="preserve">      "url": ".../pokemon-species/<tspan class="resalta">1</tspan>/" },</text>
+  <text class="cod" x="363" y="298" xml:space="preserve">    ...   (151 items) ],</text>
+  <text class="cod gris" x="363" y="318" xml:space="preserve">  "types": [ ... ], ... }</text>
+
+  <text x="351" y="350" class="nota">Un JSON enorme, pero solo nos interesa</text>
+  <text x="351" y="368" class="nota">la lista <tspan font-family="Consolas, Menlo, monospace" font-weight="700" fill="#b8470a">pokemon_species</tspan>: el nombre y la</text>
+  <text x="351" y="386" class="nota">url de cada Pokémon. Es lo que va al DTO.</text>
+
+  <!-- flecha 2 -> 3 -->
+  <path d="M626,226 L650,226" class="flecha" marker-end="url(#flecha)"/>
+
+  <!-- ============ Panel 3 ============ -->
+  <rect x="655" y="46" width="285" height="360" rx="8" class="panel"/>
+  <circle cx="677" cy="72" r="13" class="badge"/><text x="677" y="77" class="badge-texto">3</text>
+  <text x="699" y="77" class="cab">Del id a la imagen (sin más llamadas)</text>
+
+  <rect x="669" y="96" width="257" height="30" rx="6" class="caja"/>
+  <text class="cod" x="681" y="115" xml:space="preserve">.../pokemon-species/<tspan class="resalta">1</tspan>/</text>
+  <text x="920" y="115" class="etq" text-anchor="end">url de bulbasaur</text>
+
+  <path d="M797,128 L797,150" class="flecha-d" marker-end="url(#flecha)"/>
+  <text x="808" y="144" class="etq">sacar el id</text>
+
+  <rect x="737" y="152" width="120" height="28" rx="14" fill="#fde5c8" stroke="#d35400" stroke-width="1.2"/>
+  <text x="797" y="171" class="notab" text-anchor="middle">id = 1</text>
+
+  <path d="M797,182 L797,204" class="flecha-d" marker-end="url(#flecha)"/>
+  <text x="808" y="198" class="etq">construir la url</text>
+
+  <rect x="669" y="206" width="257" height="46" rx="6" class="caja"/>
+  <text class="cod" x="681" y="225" xml:space="preserve">raw.githubusercontent.com/PokeAPI/</text>
+  <text class="cod" x="681" y="241" xml:space="preserve">sprites/master/sprites/pokemon/<tspan class="resalta">1</tspan>.png</text>
+
+  <path d="M797,254 L797,276" class="flecha-d" marker-end="url(#flecha)"/>
+  <text x="808" y="270" class="etq">Coil: AsyncImage</text>
+
+  <!-- tarjeta del Pokémon -->
+  <rect x="722" y="280" width="150" height="116" rx="10" fill="#ffffff" stroke="#cfd5dd" stroke-width="1.5"/>
+  <g transform="translate(797,328)">
+    <circle r="24" fill="#ffffff" stroke="#333" stroke-width="2"/>
+    <path d="M-24,0 A24,24 0 0 1 24,0 Z" fill="#d94b3d" stroke="#333" stroke-width="2"/>
+    <line x1="-24" y1="0" x2="24" y2="0" stroke="#333" stroke-width="2"/>
+    <circle r="7" fill="#ffffff" stroke="#333" stroke-width="2"/>
+  </g>
+  <text x="797" y="378" class="notab" text-anchor="middle">#1 bulbasaur</text>
+
+  <!-- ============ Resumen ============ -->
+  <rect x="20" y="422" width="450" height="86" rx="8" class="ok"/>
+  <text x="36" y="446" class="ok-titulo">Lo que hacemos: solo 2 llamadas con Retrofit</text>
+  <text x="36" y="468" class="nota">La lista de generaciones y la generación elegida.</text>
+  <text x="36" y="488" class="nota">Coil descarga cada imagen bajo demanda al hacer scroll.</text>
+
+  <rect x="490" y="422" width="450" height="86" rx="8" class="no"/>
+  <text x="506" y="446" class="no-titulo">Lo que no hacemos en esta práctica</text>
+  <text x="506" y="468" class="nota"><tspan font-family="Consolas, Menlo, monospace" font-size="12">GET /api/v2/pokemon/{id}</tspan> por cada Pokémon</text>
+  <text x="506" y="488" class="nota">(151 llamadas más solo en Kanto): más lento y más complejo.</text>
+</svg>
